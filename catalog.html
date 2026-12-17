@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — PRO ЗАПЧАСТИНИ</title>
+<meta name="description" content="Каталог автозапчастин PRO ЗАПЧАСТИНИ. Пошук за артикулом, брендом та авто. Запоріжжя, доставка по всій Україні.">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--paper:#FFFFFF;--ink:#111214;--ink2:#4A4D55;--ink3:#8A8D95;--line:#E6E2D8;--lime:#C6F432;--lime2:#B3E21E;--limeink:#3D5200;--peach:#FFE7D6;--peachink:#9A4310;--r:22px;--sh:0 1px 2px rgba(17,18,20,.04),0 10px 30px rgba(17,18,20,.06);--shh:0 30px 80px rgba(17,18,20,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.g{font-family:Geologica,Onest,sans-serif;letter-spacing:-.03em}
+nav.top{position:fixed;top:14px;left:0;right:0;z-index:50}
+nav.top .in{max-width:1200px;margin:0 auto;padding:0 24px}
+nav.top .bar{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:var(--sh)}
+.logo{display:flex;align-items:center;gap:8px;font-family:Geologica;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo .pro{background:var(--ink);color:var(--lime);padding:3px 8px;border-radius:8px;font-size:14px}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(198,244,50,.3)}
+.links{display:flex;gap:2px;margin-left:18px}
+.links a{padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--ink2)}
+.links a:hover,.links a.cur{background:rgba(17,18,20,.05);color:var(--ink)}
+.links a.cat{border:2px solid var(--lime);padding:6px 12px;margin-right:4px;color:var(--ink);transition:background .15s,transform .15s}
+.links a.cat:hover,.links a.cat:active,.links a.cat:focus-visible{background:var(--lime);color:var(--ink)}
+.links a.cat:active{transform:scale(.97)}
+.right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lang{display:flex;background:rgba(17,18,20,.06);border-radius:10px;padding:3px}
+.lang button{padding:5px 10px;border-radius:8px;font-weight:700;font-size:13px;color:var(--ink3)}
+.lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.b-ink{background:var(--ink);color:#fff}
+.b-lime{background:var(--lime);color:var(--ink)}.b-lime:hover:not(:disabled){background:var(--lime2)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{padding:120px 0 10px}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px;box-shadow:var(--sh)}
+.kick b{background:var(--lime);border-radius:999px;padding:3px 10px;font-size:12.5px}
+h1.g{font-size:clamp(34px,5vw,54px);line-height:1;font-weight:700;margin:20px 0 14px}
+h1 .hl{position:relative;display:inline-block;padding:0 .12em;z-index:0}
+h1 .hl:before{content:"";position:absolute;inset:.12em -.02em .02em;background:var(--lime);border-radius:.18em;z-index:-1;transform:rotate(-1.2deg)}
+.sub{font-size:17px;color:var(--ink2);max-width:600px}
+.sub a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#search{width:100%;height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;padding:0 18px;font-size:17px;outline:0;margin:26px 0 22px;transition:.2s}
+#search:focus{border-color:var(--ink);box-shadow:0 0 0 5px rgba(198,244,50,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.ph{width:100%;aspect-ratio:4/3;background:var(--bg);display:grid;place-items:center;color:var(--ink3);font-size:13px}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:Geologica;font-size:17px;line-height:1.2;letter-spacing:-.02em}
+.sku{color:var(--ink3);font-size:13px;font-weight:600}
+.compat{color:var(--ink2);font-size:13px;flex:1}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:8px;background:#E5F7DE;color:#2E6B12}
+.tag.no{background:var(--peach);color:var(--peachink)}
+.price{font-family:Geologica;font-weight:700;font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.card .btn{height:46px;width:100%;margin-top:6px}
+.msg{padding:12px 14px;border-radius:14px;font-size:14px;font-weight:600}
+.msg.ok{background:#EAF7D0;color:var(--limeink)}
+.msg.err{background:var(--peach);color:var(--peachink)}
+.empty{color:var(--ink2);font-size:15px}.empty a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.overlay{position:fixed;inset:0;background:rgba(17,18,20,.45);display:none;z-index:60}
+.overlay.open{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);border-radius:30px 0 0 30px;box-shadow:var(--shh);padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.ph2{display:flex;justify-content:space-between;align-items:center}
+.wh{font-family:Geologica;font-weight:700;font-size:24px;letter-spacing:-.02em}
+.close{width:38px;height:38px;border-radius:12px;background:var(--bg);font-size:22px;line-height:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:600}
+.row small{display:block;color:var(--ink3);font-weight:500;font-size:12.5px}
+.qty{display:flex;align-items:center;gap:10px;font-weight:700}
+.qty button{width:30px;height:30px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.sum{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.sum b{font-family:Geologica;font-size:19px}
+.form{display:grid;gap:10px}
+.form input[type=text],.form input[type=tel],.form textarea{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);padding:0 16px;outline:0;background:#fff;font-size:16px}
+.form textarea{height:70px;padding:12px 16px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--ink)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl label{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:#fff;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.dl label span{font-weight:500;font-size:12.5px;color:var(--ink3)}
+.dl input{display:none}
+.dl label:has(input:checked){border-color:var(--ink);background:#FBFFEC}
+.dlf{display:none;gap:10px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink2)}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.consent a{text-decoration:underline;font-weight:600}
+.note{font-size:13px;color:var(--ink3)}
+footer{padding:50px 0 40px;margin-top:60px}
+footer .w{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
+@media (max-width:900px){.links{margin-left:4px}.links a:not(.cat){display:none}}
+@media (max-width:560px){nav.top .bar{padding-left:12px}.logo{font-size:15px}.hero{padding-top:104px}.panel{border-radius:24px 24px 0 0;top:auto;max-height:92vh;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="in"><div class="bar">
+  <a href="index.html" class="logo"><span class="pro">PRO</span>ЗАПЧАСТИНИ<span class="dot"></span></a>
+  <div class="links">
+    <a href="catalog.html" class="cat" data-ru="Каталог">Каталог</a>
+    <a href="index.html#why" data-ru="Почему дешевле">Чому дешевше</a>
+    <a href="index.html#how" data-ru="Как это работает">Як це працює</a>
+    <a href="index.html#delivery" data-ru="Доставка">Доставка</a>
+    <a href="index.html#faq">FAQ</a>
+  </div>
+  <div class="right">
+    <div class="lang"><button class="on" data-l="uk">UA</button><button data-l="ru">RU</button></div>
+    <button class="btn b-ink" id="openCart" style="height:42px" type="button"><span data-ru="Корзина">Кошик</span>&nbsp;(<span id="count">0</span>)</button>
+  </div>
+</div></div></nav>
+
+<header class="hero"><div class="w">
+  <div class="kick"><b data-ru="Каталог">Каталог</b><span data-ru="запчасти в наличии и под заказ">запчастини в наявності та під замовлення</span></div>
+  <h1 class="g"><span class="hl" data-ru="Каталог">Каталог</span> <span data-ru="запчастей">запчастин</span></h1>
+  <p class="sub" data-ru='Не нашли нужную деталь? <a href="index.html">Оставьте заявку</a> — подберём по VIN за 15 минут.'>Не знайшли потрібну деталь? <a href="index.html">Залиште заявку</a> — підберемо за VIN за 15 хвилин.</p>
+</div></header>
+
+<main class="w">
+  <input id="search" type="search" placeholder="Пошук за артикулом, назвою, брендом або авто" data-ph-ru="Поиск по артикулу, названию, бренду или авто" autocomplete="off">
+  <div id="note"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="nothing" style="display:none" data-ru='Ничего не найдено. Проверьте артикул, <a href="index.html">оставьте заявку</a> или напишите нам в <a href="https://t.me/prozapchastizp" target="_blank" rel="noopener">Telegram</a>.'>Нічого не знайдено. Перевірте артикул, <a href="index.html">залиште заявку</a> або напишіть нам у <a href="https://t.me/prozapchastizp" target="_blank" rel="noopener">Telegram</a>.</p>
+</main>
+
+<footer><div class="w"><a href="index.html" class="logo"><span class="pro">PRO</span>ЗАПЧАСТИНИ</a><span data-ru="Запорожье · доставка по всей Украине">Запоріжжя · доставка по всій Україні</span><span>© 2026</span></div></footer>
+
+<div class="overlay" id="overlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Кошик">
+    <div class="ph2"><div class="wh" data-ru="Корзина">Кошик</div><button class="close" id="closeCart" aria-label="Закрити" type="button">×</button></div>
+    <div id="items"></div>
+    <div class="sum" id="sumRow" style="display:none"><span data-ru="Итого">Разом</span><b id="total"></b></div>
+    <form class="form" id="orderForm" style="display:none">
+      <input type="text" name="name" placeholder="Ваше ім'я" data-ph-ru="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="+38 0__ ___ __ __" required>
+      <input type="text" name="car" placeholder="Авто: марка, модель, рік" data-ph-ru="Авто: марка, модель, год" required>
+      <input type="text" name="vin" placeholder="VIN-код (необов'язково)" data-ph-ru="VIN-код (необязательно)" maxlength="17">
+      <span class="note" data-ru="С VIN мы точнее проверим подбор детали.">З VIN ми точніше перевіримо підбір деталі.</span>
+      <div class="dl">
+        <label><input type="radio" name="delivery" value="Самовивіз" checked>
+          <span style="font-size:14px;color:var(--ink);font-weight:700" data-ru="Самовывоз">Самовивіз</span><span data-ru="Запорожье">Запоріжжя</span></label>
+        <label><input type="radio" name="delivery" value="Нова Пошта">
+          <span style="font-size:14px;color:var(--ink);font-weight:700">Нова Пошта</span><span data-ru="По Украине">По Україні</span></label>
+      </div>
+      <div class="dlf" id="dlf">
+        <input type="text" name="city" id="cityInp" placeholder="Місто" data-ph-ru="Город">
+        <input type="text" name="branch" id="branchInp" placeholder="Номер відділення або поштомату" data-ph-ru="Номер отделения или почтомата">
+      </div>
+      <textarea name="comment" placeholder="Коментар" data-ph-ru="Комментарий"></textarea>
+      <label class="consent"><input type="checkbox" required><span data-ru='Согласен на обработку персональных данных (<a href="privacy.html" target="_blank">политика</a>)'>Погоджуюсь на обробку персональних даних (<a href="privacy.html" target="_blank">політика</a>)</span></label>
+      <button class="btn b-lime" type="submit" id="submitBtn" style="height:56px;font-size:16px"><span data-ru="Оформить заказ">Оформити замовлення</span></button>
+      <span class="note" data-ru="После заказа мы свяжемся с вами, проверим подбор и наличие и договоримся об оплате.">Після замовлення ми зв'яжемося з вами, перевіримо підбір і наявність та домовимося про оплату.</span>
+    </form>
+    <div id="status"></div>
+  </div>
+</div>
+
+<script>
+/* ====== НАЛАШТУВАННЯ ====== */
+// Той самий адрес, що й у формі заявки на головній сторінці
+const ORDER_URL='https://script.google.com/macros/s/AKfycbz98pbXja8HdSKgG0EH5VRJz_qRnOCzwKZCtw0Joiueid1jxcDYCxnnSnWgHpJY595j/exec';
+const SHEET_URL='ПОСИЛАННЯ_НА_ОПУБЛІКОВАНИЙ_CSV';
+const CUR='₴';
+// Запасний список: показується, якщо таблиця недоступна
+const FALLBACK=[
+ {id:'1',sku:'0 986 452 041',name:'Колодки гальмівні передні',brand:'Bosch',price:1200,compatibility:'Skoda Octavia A7, VW Golf VII',delivery:'В наявності',image:'',available:true},
+ {id:'2',sku:'26 03 00',name:'Фільтр масляний',brand:'Febi',price:250,compatibility:'Audi A3 8P, VW Passat B6',delivery:'2-3 дні',image:'',available:true}
+];
+/* ========================== */
+
+let L='uk';try{L=localStorage.getItem('lang')||'uk'}catch(e){}
+const T=(u,r)=>L==='ru'?r:u;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('uk-UA')+' '+CUR;
+const normSku=s=>String(s).toLowerCase().replace(/[\s\-._\/]/g,'');
+
+let products=[],cart={},sheetFailed=false;
+try{cart=JSON.parse(localStorage.getItem('cart')||'{}')}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}};
+
+function parseCSV(text){
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=false;else cell+=c}
+  else if(c==='"')q=true;
+  else if(c===','){row.push(cell);cell=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);cell='';rows.push(row);row=[]}
+  else cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function rowsToProducts(rows){
+ const head=rows[0].map(h=>h.trim().toLowerCase());
+ return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||'').trim());
+  return{id:o.id,sku:o.sku,name:o.name,brand:o.brand,
+   price:parseFloat(String(o.price).replace(/\s/g,'').replace(',','.'))||0,
+   compatibility:o.compatibility,delivery:o.delivery,image:o.image,
+   available:String(o.available).toUpperCase()!=='FALSE'}}).filter(p=>p.id&&p.name);
+}
+async function loadProducts(){
+ try{const r=await fetch(SHEET_URL);if(!r.ok)throw 0;products=rowsToProducts(parseCSV(await r.text()));if(!products.length)throw 0}
+ catch(e){products=FALLBACK;sheetFailed=true}
+}
+function matches(p,q){
+ if(!q)return true;
+ const hay=[p.name,p.brand,p.compatibility,p.sku].join(' ').toLowerCase();
+ if(hay.includes(q.toLowerCase()))return true;
+ const nq=normSku(q);return nq.length>1&&normSku(p.sku).includes(nq);
+}
+function renderGrid(){
+ $('note').innerHTML=sheetFailed?`<div class="msg err" style="margin-bottom:16px">${T('Не вдалося завантажити актуальний каталог. Показано скорочений список.','Не удалось загрузить актуальный каталог. Показан сокращённый список.')}</div>`:'';
+ const list=products.filter(p=>matches(p,$('search').value.trim()));
+ $('nothing').style.display=list.length?'none':'block';
+ $('grid').innerHTML=list.map(p=>`<div class="card">
+  ${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph">${T('Фото немає','Фото нет')}</div>`}
+  <div class="body"><h3>${esc(p.name)}</h3>
+   <div class="sku">${esc(p.brand)}${p.brand&&p.sku?' · ':''}${esc(p.sku)}</div>
+   <div class="compat">${esc(p.compatibility)}</div>
+   <span class="tag ${p.available?'':'no'}">${p.available?T('Термін поставки: ','Срок поставки: ')+esc(p.delivery||T('уточнюйте','уточняйте')):T('Немає в наявності','Нет в наличии')}</span>
+   <div class="price">${fmt(p.price)}</div>
+   <button class="btn b-lime" data-add="${esc(p.id)}" ${p.available?'':'disabled'}>${p.available?T('До кошика','В корзину'):T('Немає в наявності','Нет в наличии')}</button></div></div>`).join('');
+}
+function renderCart(){
+ let total=0,count=0,html='';
+ Object.keys(cart).forEach(id=>{const p=products.find(x=>x.id===id);if(!p){delete cart[id];return}
+  const q=cart[id];total+=p.price*q;count+=q;
+  html+=`<div class="row"><div>${esc(p.name)}<small>${esc(p.sku)} · ${fmt(p.price)}</small></div><div class="qty"><button type="button" data-dec="${esc(id)}" aria-label="−">−</button><span>${q}</span><button type="button" data-inc="${esc(id)}" aria-label="+">+</button></div></div>`});
+ const has=count>0;
+ $('items').innerHTML=has?html:`<p class="empty">${T('Кошик порожній','Корзина пуста')}</p>`;
+ $('total').textContent=fmt(total);$('count').textContent=count;
+ $('sumRow').style.display=has?'flex':'none';$('orderForm').style.display=has?'grid':'none';
+ save();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart()}
+ if(t.dataset.inc){cart[t.dataset.inc]++;renderCart()}
+ if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];renderCart()}});
+$('search').addEventListener('input',renderGrid);
+$('openCart').onclick=()=>$('overlay').classList.add('open');
+$('closeCart').onclick=()=>$('overlay').classList.remove('open');
+$('overlay').onclick=e=>{if(e.target.id==='overlay')$('overlay').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('overlay').classList.remove('open')});
+document.querySelectorAll('input[name=delivery]').forEach(r=>r.addEventListener('change',()=>{
+ const np=document.querySelector('input[name=delivery]:checked').value==='Нова Пошта';
+ $('dlf').style.display=np?'grid':'none';$('cityInp').required=np;$('branchInp').required=np}));
+
+$('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),btn=$('submitBtn'),status=$('status');
+ let total=0;
+ const lines=Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);total+=p.price*cart[id];
+  return `• ${p.name} (${p.brand} ${p.sku}) × ${cart[id]} = ${fmt(p.price*cart[id])}\n  Термін: ${p.delivery||'уточнити'}`});
+ const np=f.get('delivery')==='Нова Пошта';
+ const order=`🛒 ЗАМОВЛЕННЯ З КАТАЛОГУ\n\n${lines.join('\n')}\n\nРазом: ${fmt(total)}\n\nІм'я: ${f.get('name')}\nОтримання: ${f.get('delivery')}`+
+  (np?`\nМісто: ${f.get('city')}\nВідділення: ${f.get('branch')}`:'')+`\nКоментар: ${f.get('comment')||'—'}`;
+ // Поля як у заявці на головній, тому скрипт приймає замовлення без змін
+ const data={type:'order',brand:f.get('car'),model:'',vin:(f.get('vin')||'').toUpperCase(),plate:'',part:order,phone:f.get('phone'),channels:'Дзвінок'};
+ btn.disabled=true;btn.firstChild.textContent=T('Надсилаємо...','Отправляем...');
+ try{
+  const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify(data)});
+  if(!r.ok)throw 0;
+  cart={};renderCart();e.target.reset();$('dlf').style.display='none';
+  status.innerHTML=`<div class="msg ok">${T("Замовлення надіслано. Ми зв'яжемося з вами.","Заказ отправлен. Мы свяжемся с вами.")}</div>`;
+ }catch(err){
+  status.innerHTML=`<div class="msg err">${T('Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.','Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.')}</div>`;
+ }
+ btn.disabled=false;btn.firstChild.textContent=T('Оформити замовлення','Оформить заказ');
+});
+
+/* мова: та сама схема, що на головній (data-ru) */
+function applyLang(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l===L));
+ document.querySelectorAll('[data-ru]').forEach(e=>{if(!e.dataset.uk)e.dataset.uk=e.innerHTML;e.innerHTML=L==='ru'?e.dataset.ru:e.dataset.uk});
+ document.querySelectorAll('[data-ph-ru]').forEach(e=>{if(!e.dataset.phUk)e.dataset.phUk=e.placeholder;e.placeholder=L==='ru'?e.dataset.phRu:e.dataset.phUk});
+ $('submitBtn').firstChild.textContent=T('Оформити замовлення','Оформить заказ');
+ renderGrid();renderCart();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}applyLang()});
+
+loadProducts().then(applyLang);
+</script>
+</body>
+</html>
