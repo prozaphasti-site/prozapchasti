@@ -203,6 +203,14 @@ h2 .hl{background:var(--lime);border-radius:.18em;padding:0 .14em}
 .final .soc{display:flex;gap:10px;margin-top:16px}
 .final .soc a{flex:1;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;background:#1C1E22;border:1px solid #2C2F35}
 .final .soc a:hover{border-color:var(--lime)}
+.catbn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--ink);color:#fff;border-radius:28px;padding:32px 36px;box-shadow:var(--sh)}
+.catbn:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.3),rgba(198,244,50,0) 65%);right:-100px;top:-140px;pointer-events:none}
+.catbn>*{position:relative}
+.catbn h2.g{font-size:clamp(24px,3.4vw,34px);line-height:1.1;font-weight:700;margin-bottom:8px}
+.catbn p{color:#B9BCC4}
+.catbn p{max-width:520px}
+.catbn .btn{height:56px;font-size:16px;flex:none}
+@media(max-width:760px){.catbn{flex-direction:column;align-items:stretch;padding:26px 22px;gap:18px}.catbn .btn{width:100%}}
 footer{padding:40px 0 60px;color:var(--ink3);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 
@@ -341,7 +349,15 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;ali
 </header>
 
 <div class="mq"><div class="tr" id="mq"></div></div>
-
+<section style="padding:40px 0 0"><div class="w">
+  <div class="catbn reveal">
+    <div>
+      <h2 class="g" data-ru="Знаете артикул? Выбирайте из каталога">Знаєте артикул? Обирайте з каталогу</h2>
+      <p data-ru="Популярные запчасти с ценой и сроком поставки. Добавьте в корзину и оформите заказ за минуту.">Популярні запчастини з ціною та терміном поставки. Додайте в кошик і оформіть замовлення за хвилину.</p>
+    </div>
+    <a href="catalog.html" class="btn b-lime"><span data-ru="Открыть каталог">Відкрити каталог</span> →</a>
+  </div>
+</div></section>
 <section id="why"><div class="w">
   <div class="eye reveal" data-ru="Почему дешевле">Чому дешевше</div>
   <h2 class="g reveal" data-ru='Мы убрали всех, кто <span class="hl">накручивает</span> цену'>Ми прибрали всіх, хто <span class="hl">накручує</span> ціну</h2>
