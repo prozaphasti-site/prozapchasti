@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Каталог — PRO ЗАПЧАСТИНИ</title>
 <meta name="description" content="Каталог автозапчастин PRO ЗАПЧАСТИНИ. Пошук за артикулом, брендом та авто. Запоріжжя, доставка по всій Україні.">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
@@ -36,6 +37,8 @@ nav.top .bar{display:flex;align-items:center;gap:14px;background:rgba(255,255,25
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .b-ink{background:var(--ink);color:#fff}
+.cartbtn{height:42px;padding:0 14px;gap:8px}
+.cnt{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--lime);color:var(--ink);font-size:12.5px;font-weight:800;display:grid;place-items:center}
 .b-lime{background:var(--lime);color:var(--ink)}.b-lime:hover:not(:disabled){background:var(--lime2)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hero{padding:120px 0 10px}
@@ -60,6 +63,8 @@ h1 .hl:before{content:"";position:absolute;inset:.12em -.02em .02em;background:v
 .tag.no{background:var(--peach);color:var(--peachink)}
 .price{font-family:Geologica;font-weight:700;font-size:24px;letter-spacing:-.02em;margin-top:2px}
 .card .btn{height:46px;width:100%;margin-top:6px}
+.card .btn.in,.card .btn.in:hover:not(:disabled){background:var(--ink);color:#fff}
+.card .btn.in svg{color:var(--lime);flex:none}
 .msg{padding:12px 14px;border-radius:14px;font-size:14px;font-weight:600}
 .msg.ok{background:#EAF7D0;color:var(--limeink)}
 .msg.err{background:var(--peach);color:var(--peachink)}
@@ -93,7 +98,7 @@ h1 .hl:before{content:"";position:absolute;inset:.12em -.02em .02em;background:v
 footer{padding:50px 0 40px;margin-top:60px}
 footer .w{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink2);font-size:14px}
 @media (max-width:900px){.links{margin-left:4px}.links a:not(.cat){display:none}}
-@media (max-width:560px){nav.top .bar{padding-left:12px}.logo{font-size:15px}.hero{padding-top:104px}.panel{border-radius:24px 24px 0 0;top:auto;max-height:92vh;width:100%}}
+@media (max-width:560px){nav.top .in{padding:0 12px}nav.top .bar{padding:8px 8px 8px 12px;gap:8px}.logo{font-size:14.5px;gap:6px;white-space:nowrap}.logo .pro{padding:2px 6px;font-size:13px}.logo .dot{display:none}.links{display:none}.right{gap:6px;flex:none}.lang button{padding:5px 8px}.cartbtn{padding:0 12px}.hero{padding-top:104px}.panel{border-radius:24px 24px 0 0;top:auto;max-height:92vh;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -110,7 +115,7 @@ footer .w{display:flex;align-items:center;justify-content:space-between;gap:20px
   </div>
   <div class="right">
     <div class="lang"><button class="on" data-l="uk">UA</button><button data-l="ru">RU</button></div>
-    <button class="btn b-ink" id="openCart" style="height:42px" type="button"><span data-ru="Корзина">Кошик</span>&nbsp;(<span id="count">0</span>)</button>
+    <button class="btn b-ink cartbtn" id="openCart" type="button" aria-label="Кошик"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span id="count" class="cnt" style="display:none">0</span></button>
   </div>
 </div></div></nav>
 
@@ -137,7 +142,6 @@ footer .w{display:flex;align-items:center;justify-content:space-between;gap:20px
     <form class="form" id="orderForm" style="display:none">
       <input type="text" name="name" placeholder="Ваше ім'я" data-ph-ru="Ваше имя" required>
       <input type="tel" name="phone" placeholder="+38 0__ ___ __ __" required>
-      <input type="text" name="car" placeholder="Авто: марка, модель, рік" data-ph-ru="Авто: марка, модель, год" required>
       <input type="text" name="vin" placeholder="VIN-код (необов'язково)" data-ph-ru="VIN-код (необязательно)" maxlength="17">
       <span class="note" data-ru="С VIN мы точнее проверим подбор детали.">З VIN ми точніше перевіримо підбір деталі.</span>
       <div class="dl">
@@ -224,6 +228,15 @@ function renderGrid(){
    <span class="tag ${p.available?'':'no'}">${p.available?T('Термін поставки: ','Срок поставки: ')+esc(p.delivery||T('уточнюйте','уточняйте')):T('Немає в наявності','Нет в наличии')}</span>
    <div class="price">${fmt(p.price)}</div>
    <button class="btn b-lime" data-add="${esc(p.id)}" ${p.available?'':'disabled'}>${p.available?T('До кошика','В корзину'):T('Немає в наявності','Нет в наличии')}</button></div></div>`).join('');
+ syncButtons();
+}
+const CHK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function syncButtons(){
+ document.querySelectorAll('button[data-add]').forEach(btn=>{
+  const q=cart[btn.dataset.add]||0;
+  btn.classList.toggle('in',q>0);
+  btn.innerHTML=q>0?CHK+T('В кошику','В корзине')+(q>1?' · '+q:''):T('До кошика','В корзину');
+ });
 }
 function renderCart(){
  let total=0,count=0,html='';
@@ -232,12 +245,13 @@ function renderCart(){
   html+=`<div class="row"><div>${esc(p.name)}<small>${esc(p.sku)} · ${fmt(p.price)}</small></div><div class="qty"><button type="button" data-dec="${esc(id)}" aria-label="−">−</button><span>${q}</span><button type="button" data-inc="${esc(id)}" aria-label="+">+</button></div></div>`});
  const has=count>0;
  $('items').innerHTML=has?html:`<p class="empty">${T('Кошик порожній','Корзина пуста')}</p>`;
- $('total').textContent=fmt(total);$('count').textContent=count;
+ $('total').textContent=fmt(total);$('count').textContent=count;$('count').style.display=count?'grid':'none';
  $('sumRow').style.display=has?'flex':'none';$('orderForm').style.display=has?'grid':'none';
+ syncButtons();
  save();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;renderCart()}
+ if(t.dataset.add){if(cart[t.dataset.add])$('overlay').classList.add('open');else{cart[t.dataset.add]=1;renderCart()}}
  if(t.dataset.inc){cart[t.dataset.inc]++;renderCart()}
  if(t.dataset.dec){if(--cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];renderCart()}});
 $('search').addEventListener('input',renderGrid);
@@ -259,7 +273,7 @@ $('orderForm').addEventListener('submit',async e=>{
  const order=`🛒 ЗАМОВЛЕННЯ З КАТАЛОГУ\n\n${lines.join('\n')}\n\nРазом: ${fmt(total)}\n\nІм'я: ${f.get('name')}\nОтримання: ${f.get('delivery')}`+
   (np?`\nМісто: ${f.get('city')}\nВідділення: ${f.get('branch')}`:'')+`\nКоментар: ${f.get('comment')||'—'}`;
  // Поля як у заявці на головній, тому скрипт приймає замовлення без змін
- const data={type:'order',brand:f.get('car'),model:'',vin:(f.get('vin')||'').toUpperCase(),plate:'',part:order,phone:f.get('phone'),channels:'Дзвінок'};
+ const data={type:'order',brand:'',model:'',vin:(f.get('vin')||'').toUpperCase(),plate:'',part:order,phone:f.get('phone'),channels:'Дзвінок'};
  btn.disabled=true;btn.firstChild.textContent=T('Надсилаємо...','Отправляем...');
  try{
   const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify(data)});
@@ -278,6 +292,7 @@ function applyLang(){
  document.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x.dataset.l===L));
  document.querySelectorAll('[data-ru]').forEach(e=>{if(!e.dataset.uk)e.dataset.uk=e.innerHTML;e.innerHTML=L==='ru'?e.dataset.ru:e.dataset.uk});
  document.querySelectorAll('[data-ph-ru]').forEach(e=>{if(!e.dataset.phUk)e.dataset.phUk=e.placeholder;e.placeholder=L==='ru'?e.dataset.phRu:e.dataset.phUk});
+ $('openCart').setAttribute('aria-label',T('Кошик','Корзина'));
  $('submitBtn').firstChild.textContent=T('Оформити замовлення','Оформить заказ');
  renderGrid();renderCart();
 }
